@@ -1,0 +1,10 @@
+{
+  "customGpsUrl": true,
+  "customPort": true,
+  "staticPage": true,
+  "headResponse": true,
+  "configProxy": true,
+  "readOnlyConfig": true,
+  "privateFilesNotServed": true,
+  "websocketInitialFrame": true
+}

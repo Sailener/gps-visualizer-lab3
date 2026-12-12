@@ -1,0 +1,36 @@
+✔ GPS timestamps are milliseconds: 0.25 ms means 75 km (1.3102ms)
+✔ GPS uses a one-way signal without division by two (0.1647ms)
+✔ JSON packets preserve satellite identity and position (0.1897ms)
+✔ Malformed packets and impossible measurements are rejected (0.6496ms)
+✔ The store keeps only the newest measurement of an id (0.3153ms)
+✔ Out-of-order packets do not overwrite newer measurements (0.1437ms)
+✔ Stale satellites are removed using local receipt time (0.2019ms)
+✔ A replacement id evicts the oldest of four satellites (1.3816ms)
+✔ A complete set at the 750 ms boundary is accepted (16.0218ms)
+✔ A time spread above the selected limit is rejected (0.571ms)
+✔ Two satellites are insufficient (0.2436ms)
+✔ Analytical trilateration recovers a known ideal point (0.5901ms)
+✔ Analytical trilateration works across the emulation zone (0.6873ms)
+✔ Collinear satellites have no unique analytical solution (0.1741ms)
+✔ Coincident and nearly collinear stations are detected (0.1367ms)
+✔ The numerical solver converges from an independent starting point (0.5753ms)
+✔ The numerical solution does not increase noisy range residuals (0.2548ms)
+✔ A previous point provides a numerical fallback for collinear stations (0.1644ms)
+✔ Invalid seeds and insufficient data are rejected (0.0911ms)
+✔ The iteration limit is respected (0.0845ms)
+✔ The reported objective equals the direct residual sum (0.1169ms)
+✔ Cartesian axes increase rightward and upward (0.1175ms)
+✔ Trail opacity decreases and expires (0.099ms)
+✔ Paired RMS steps are computed on the same measurement epochs (0.2806ms)
+✔ Duplicate epochs and long connection gaps do not add misleading steps (0.1094ms)
+✔ The complete pipeline solves both methods on the same accepted snapshot (0.391ms)
+✔ The pipeline does not calculate from asynchronous measurements (0.1486ms)
+✔ Reconnect discards old satellites and old solver seeds (0.1225ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.7344

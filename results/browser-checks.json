@@ -1,0 +1,49 @@
+{
+  "checks": [
+    "Both displayed positions match the same real emulator snapshot",
+    "Main Cartesian chart, three satellites and magnified estimates are rendered",
+    "A stricter time window rejects asynchronous satellite sets",
+    "Trail controls and paired-statistics reset work",
+    "Manual reconnect clears old satellite data and obtains a fresh solution",
+    "390 px mobile layout has no horizontal overflow",
+    "Stopping the emulator removes stale satellites and stale current estimates",
+    "Restarting Docker restores both calculations automatically",
+    "Emulator settings remain unchanged and the application proxy is read-only"
+  ],
+  "browserErrors": [],
+  "configuration": {
+    "emulationZoneSize": {
+      "width": 100,
+      "height": 100
+    },
+    "messageFrequency": 1,
+    "satelliteSpeed": 5000,
+    "objectSpeed": 300,
+    "receiverNoise": {
+      "enabled": true,
+      "sigma": 0.0003
+    }
+  },
+  "displayedPositions": {
+    "analytical": [
+      33.584,
+      69.653
+    ],
+    "numerical": [
+      31.73,
+      69.655
+    ],
+    "difference": 1854.3
+  },
+  "ownedContainerId": "e8124543ad0118e884833e508719a974d531c9e4212faebc18c26143dd845c2e",
+  "receivedFrames": 33,
+  "sampleMeasurement": {
+    "id": "a9d4c290-7db8-493d-9f9a-8e83fa1f6cac",
+    "x": 19.551407707945437,
+    "y": 82.32392715772976,
+    "sentAt": 1797041423872,
+    "receivedAt": 1797041423872.058
+  },
+  "testedAt": "2026-12-12T02:10:41.912Z",
+  "browser": "158.0.8127.108"
+}

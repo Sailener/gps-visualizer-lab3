@@ -1,0 +1,9 @@
+{
+  "name": "gps-visualizer-lab3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Візуалізація GPS-вимірювань та порівняння методів трилатерації",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}

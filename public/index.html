@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GPS — порівняння методів трилатерації</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand"><svg viewBox="0 0 44 44" class="brand-icon" fill="none" aria-hidden="true"><path d="M8 10l28 3-13 25L8 10Z"/><circle cx="8" cy="10" r="4"/><circle cx="36" cy="13" r="4"/><circle cx="23" cy="38" r="4"/><path d="m8 10 14 12 14-9M22 22l1 16"/><circle cx="22" cy="22" r="3" class="brand-center"/></svg><div><p class="eyebrow">Лабораторна робота №3</p><h1>GPS · трилатерація</h1></div></div>
+      <div class="connection"><span id="status" class="status" data-state="connecting">Підключення…</span><button id="reconnect" type="button" class="button">Перепідключити</button></div>
+    </header>
+    <section class="metrics" aria-label="Поточні показники">
+      <div class="metric"><span>Супутників у наборі</span><strong id="satellite-count">0 <small>/ 3</small></strong></div>
+      <div class="metric"><span>Часовий розкид</span><strong id="time-spread">— <small>мс</small></strong></div>
+      <div class="metric"><span>Різниця методів</span><strong id="method-difference">— <small>м</small></strong></div>
+      <div class="metric"><span>Нев'язка чисельного</span><strong id="residual">— <small>м</small></strong></div>
+    </section>
+    <div id="data-status" class="data-status" role="status" aria-live="polite">Очікуємо вимірювання трьох супутників</div>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel plot-panel" aria-labelledby="plot-title">
+          <div class="panel-heading"><div><h2 id="plot-title">Положення у просторі</h2><p>Декартові координати · зона 100 × 100 км</p></div><button id="clear-trail" type="button" class="button">Очистити слід</button></div>
+          <div class="legend"><span><i class="satellite-key"></i>Супутники</span><span><i class="analytical-key"></i>Аналітичний</span><span><i class="numerical-key"></i>Чисельний</span></div>
+          <div class="canvas-wrap"><canvas id="plot" role="img" aria-label="Положення супутників та об'єкта двома методами; обидві осі від 0 до 100 кілометрів"></canvas></div>
+          <div class="plot-footer"><label><input id="trail-toggle" type="checkbox" checked> Слід за останні 20 секунд</label><span id="updated-at">Ще немає розрахунків</span></div>
+        </section>
+        <section class="panel satellites-panel" aria-labelledby="satellites-title"><h2 id="satellites-title">Останні вимірювання супутників</h2><div class="table-scroll"><table><thead><tr><th>Супутник</th><th>X, км</th><th>Y, км</th><th>Дальність, км</th><th>Вік, мс</th></tr></thead><tbody id="satellites"><tr><td colspan="5" class="muted">Очікуємо дані</td></tr></tbody></table></div></section>
+      </div>
+      <aside class="sidebar">
+        <section class="panel methods-panel" aria-labelledby="methods-title"><h2 id="methods-title">Дві оцінки положення</h2><div class="method analytical"><span>Аналітичний</span><strong id="analytical-position">X — · Y —</strong><small id="analytical-residual">Нев'язка: —</small></div><div class="method numerical"><span>Чисельний</span><strong id="numerical-position">X — · Y —</strong><small id="numerical-residual">Нев'язка: —</small></div></section>
+        <section class="panel zoom-panel" aria-labelledby="zoom-title"><div class="zoom-heading"><h2 id="zoom-title">Поблизу об'єкта</h2><span id="zoom-range">Вікно 2 × 2 км</span></div><canvas id="zoom" role="img" aria-label="Збільшене порівняння двох оцінок положення об'єкта"></canvas></section>
+        <section class="panel sync-panel" aria-labelledby="sync-title"><h2 id="sync-title">Синхронізація вимірювань</h2><label for="skew-limit">Максимальний розкид <output id="skew-value">750 мс</output></label><input id="skew-limit" type="range" min="100" max="1000" step="50" value="750"><p id="movement-budget">За це вікно об'єкт проходить 62,5 м; шум дальності ≈ 90 м.</p><div class="counts"><span>Прийнято <strong id="accepted-count">0</strong></span><span>Пропущено за часом <strong id="skipped-count">0</strong></span></div></section>
+        <section class="panel stats-panel" aria-labelledby="stats-title"><div class="stats-heading"><h2 id="stats-title">Порівняння руху</h2><button id="reset-stats" class="text-button" type="button">Скинути</button></div><p><span id="paired-count">0</span> парних оцінок · <span id="stats-duration">0</span> с</p><table><thead><tr><th>RMS, м</th><th class="analytical-text">Аналіт.</th><th class="numerical-text">Чисельн.</th></tr></thead><tbody><tr><td>Крок оцінки</td><td id="step-analytical">—</td><td id="step-numerical">—</td></tr><tr><td>Нев'язка</td><td id="rms-analytical">—</td><td id="rms-numerical">—</td></tr></tbody></table><small>Крок містить рух і шум. Це не похибка відносно істинної траєкторії.</small></section>
+      </aside>
+    </div>
+    <footer><span>Емулятор GPS · порт 21701</span><span>R = 300 × (receivedAt − sentAt) · час у мс, відстань у км</span></footer>
+  </main>
+</body>
+</html>

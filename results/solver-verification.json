@@ -1,0 +1,9 @@
+{
+  "snapshotsChecked": 228,
+  "scipyVersion": "1.18.1",
+  "maxAnalyticalCoordinateDifferenceKm": 5.404330315117937e-13,
+  "maxNumericalObjectiveExcessKm2": 5.349887199912473e-15,
+  "maxReportedLossDifferenceKm2": 7.341349750333848e-15,
+  "allTimestampWindowsValid": true,
+  "statisticsIndependentlyRecomputed": true
+}
